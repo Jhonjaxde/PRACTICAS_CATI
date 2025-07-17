@@ -1,0 +1,21 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Quarkus Dev Mode",
+			"type": "shell",
+			"command": "java",
+			"args": [
+				"-cp",
+				"gradle\\wrapper\\gradle-wrapper.jar",
+				"org.gradle.wrapper.GradleWrapperMain",
+				"quarkusDev"
+			],
+			"group": "build",
+			"isBackground": true,
+			"problemMatcher": [
+				"$tsc"
+			]
+		}
+	]
+}

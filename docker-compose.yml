@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:7.0
+    container_name: notificaciones-mongodb
+    restart: always
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_DATABASE: notificaciones_db
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - notificaciones-network
+
+  mongo-express:
+    image: mongo-express:1.0.2
+    container_name: notificaciones-mongo-express
+    restart: always
+    ports:
+      - "8090:8081"
+    environment:
+      ME_CONFIG_MONGODB_SERVER: mongodb
+      ME_CONFIG_MONGODB_PORT: 27017
+      ME_CONFIG_BASICAUTH_USERNAME: admin
+      ME_CONFIG_BASICAUTH_PASSWORD: admin123
+    depends_on:
+      - mongodb
+    networks:
+      - notificaciones-network
+
+volumes:
+  mongodb_data:
+
+networks:
+  notificaciones-network:
+    driver: bridge

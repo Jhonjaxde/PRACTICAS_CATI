@@ -1,0 +1,5 @@
+# Ignorar archivo grande
+gradle-8.5-bin.zip
+
+# Ignorar carpeta de Gradle descargada o incluida manualmente
+gradle-8.5/
