@@ -3,7 +3,7 @@ package com.notificaciones.model;
 import io.quarkus.mongodb.panache.common.MongoEntity;
 import io.quarkus.mongodb.panache.PanacheMongoEntity;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
+//import jakarta.validation.constraints.NotNull;
 import org.bson.types.ObjectId;
 import java.time.LocalDateTime;
 import java.util.List;

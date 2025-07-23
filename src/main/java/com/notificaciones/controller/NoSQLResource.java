@@ -1,4 +1,4 @@
-package com.notificaciones.resource;
+package com.notificaciones.controller;
 
 import com.notificaciones.model.*;
 import com.notificaciones.repository.*;
@@ -17,7 +17,7 @@ import java.util.Map;
 @Path("/api")
 @Produces(MediaType.APPLICATION_JSON)
 @Consumes(MediaType.APPLICATION_JSON)
-@Tag(name = "NoSQL Microservice", description = "API para gestión de entidades NoSQL")
+@Tag(name = "NoSQL Microservice", description = "API para gestion de entidades NoSQL")
 public class NoSQLResource {
     
     @Inject
@@ -68,7 +68,7 @@ public class NoSQLResource {
     // === NOTIFICATIONS ===
     @POST
     @Path("/notifications")
-    @Operation(summary = "Crear notificación")
+    @Operation(summary = "Crear notificacion")
     public Response createNotification(Notification notification) {
         notificationRepository.persist(notification);
         return Response.status(Response.Status.CREATED).entity(notification).build();
@@ -83,7 +83,7 @@ public class NoSQLResource {
     
     @GET
     @Path("/notifications/{id}")
-    @Operation(summary = "Obtener notificación por ID")
+    @Operation(summary = "Obtener notificacion por ID")
     public Response getNotification(@PathParam("id") String id) {
         Notification notification = notificationRepository.findById(new ObjectId(id));
         return notification != null ? Response.ok(notification).build() : Response.status(404).build();
@@ -106,7 +106,7 @@ public class NoSQLResource {
     // === PAYMENT NOTIFICATIONS ===
     @POST
     @Path("/payment-notifications")
-    @Operation(summary = "Crear notificación de pago")
+    @Operation(summary = "Crear notificacion de pago")
     public Response createPaymentNotification(PaymentNotification paymentNotification) {
         paymentNotificationRepository.persist(paymentNotification);
         return Response.status(Response.Status.CREATED).entity(paymentNotification).build();
@@ -129,7 +129,7 @@ public class NoSQLResource {
     // === NOTIFICATION DETAILS ===
     @POST
     @Path("/notification-details")
-    @Operation(summary = "Crear detalle de notificación")
+    @Operation(summary = "Crear detalle de notificacion")
     public Response createNotificationDetail(NotificationDetail detail) {
         notificationDetailRepository.persist(detail);
         return Response.status(Response.Status.CREATED).entity(detail).build();
@@ -137,7 +137,7 @@ public class NoSQLResource {
     
     @GET
     @Path("/notification-details")
-    @Operation(summary = "Listar detalles de notificación")
+    @Operation(summary = "Listar detalles de notificacion")
     public List<NotificationDetail> getNotificationDetails() {
         return notificationDetailRepository.listAll();
     }
@@ -151,7 +151,7 @@ public class NoSQLResource {
     
     @GET
     @Path("/notification-details/user/{userId}/unread")
-    @Operation(summary = "Obtener notificaciones no leídas por usuario")
+    @Operation(summary = "Obtener notificaciones no leidas por usuario")
     public List<NotificationDetail> getUnreadNotificationsByUser(@PathParam("userId") String userId) {
         return notificationDetailRepository.findUnreadByUser(new ObjectId(userId));
     }
@@ -159,7 +159,7 @@ public class NoSQLResource {
     // === STATISTICS ===
     @GET
     @Path("/stats")
-    @Operation(summary = "Obtener estadísticas generales")
+    @Operation(summary = "Obtener estadisticas generales")
     public Map<String, Object> getStats() {
         return Map.of(
             "totalUsers", userRepository.count(),

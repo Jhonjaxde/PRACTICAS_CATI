@@ -1,4 +1,4 @@
-package com.notificaciones.resource;
+package com.notificaciones.controller;
 
 import io.quarkus.test.junit.QuarkusTest;
 import io.quarkus.test.junit.TestProfile;
@@ -16,7 +16,7 @@ public class SimpleNotificationTest {
     @Test
     public void testEstadisticas() {
         given()
-            .when().get("/api/statistics")
+            .when().get("/api/stats")
             .then()
             .statusCode(200)
             .body("totalNotifications", notNullValue())

@@ -1,4 +1,4 @@
-package com.notificaciones.resource;
+package com.notificaciones.controller;
 
 import com.notificaciones.model.TipoNotificacion;
 import com.notificaciones.model.Notification;
@@ -81,7 +81,7 @@ public class NotificacionResourceTest {
     @Test
     public void testEstadisticas() {
         given()
-            .when().get("/api/statistics")
+            .when().get("/api/stats")
             .then()
             .statusCode(200)
             .body("totalNotifications", notNullValue())

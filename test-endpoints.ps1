@@ -2,7 +2,7 @@
 
 Write-Host "=== TESTING ENDPOINTS MICROSERVICIO NOTIFICACIONES ===" -ForegroundColor Green
 
-$baseUrl = "http://localhost:8080"
+$baseUrl = "http://localhost:9090"
 $headers = @{
     "Content-Type" = "application/json"
     "Accept" = "application/json"
@@ -43,23 +43,25 @@ function Test-Endpoint {
 Write-Host "`n=== 1. VERIFICACIÓN DEL SERVIDOR ===" -ForegroundColor Magenta
 Test-Endpoint -Method "GET" -Url "$baseUrl/" -Description "Root endpoint (esperando 404)"
 
-# 2. Endpoints de salud
-Write-Host "`n=== 2. ENDPOINTS DE SALUD ===" -ForegroundColor Magenta
-Test-Endpoint -Method "GET" -Url "$baseUrl/q/health" -Description "Health check"
-Test-Endpoint -Method "GET" -Url "$baseUrl/q/health/ready" -Description "Readiness check"
-Test-Endpoint -Method "GET" -Url "$baseUrl/q/health/live" -Description "Liveness check"
+# 2. Verificación de API funcionando
+Write-Host "`n=== 2. VERIFICACIÓN DE API ===" -ForegroundColor Magenta
+Test-Endpoint -Method "GET" -Url "$baseUrl/api/stats" -Description "Estadísticas (health check alternativo)"
 
 # 3. Documentación API
 Write-Host "`n=== 3. DOCUMENTACIÓN API ===" -ForegroundColor Magenta
 Test-Endpoint -Method "GET" -Url "$baseUrl/q/openapi" -Description "OpenAPI specification"
 Test-Endpoint -Method "GET" -Url "$baseUrl/swagger" -Description "Swagger UI (esperando HTML)"
 
-# 4. Listar notificaciones
-Write-Host "`n=== 4. LISTAR NOTIFICACIONES ===" -ForegroundColor Magenta
-Test-Endpoint -Method "GET" -Url "$baseUrl/api/notificaciones" -Description "Obtener todas las notificaciones"
+# 4. Listar usuarios
+Write-Host "`n=== 4. LISTAR USUARIOS ===" -ForegroundColor Magenta
+Test-Endpoint -Method "GET" -Url "$baseUrl/api/users" -Description "Obtener todos los usuarios"
 
-# 5. Crear nueva notificación
-Write-Host "`n=== 5. CREAR NOTIFICACIÓN ===" -ForegroundColor Magenta
+# 5. Listar notificaciones
+Write-Host "`n=== 5. LISTAR NOTIFICACIONES ===" -ForegroundColor Magenta
+Test-Endpoint -Method "GET" -Url "$baseUrl/api/notifications" -Description "Obtener todas las notificaciones"
+
+# 6. Crear nueva notificación
+Write-Host "`n=== 6. CREAR NOTIFICACIÓN ===" -ForegroundColor Magenta
 $nuevaNotificacion = @{
     destinatario = "test@example.com"
     asunto = "Prueba de endpoint"
@@ -67,29 +69,34 @@ $nuevaNotificacion = @{
     tipo = "EMAIL"
 } | ConvertTo-Json
 
-$created = Test-Endpoint -Method "POST" -Url "$baseUrl/api/notificaciones" -Description "Crear nueva notificación" -Body $nuevaNotificacion
+$created = Test-Endpoint -Method "POST" -Url "$baseUrl/api/notifications" -Description "Crear nueva notificación" -Body $nuevaNotificacion
 
-# 6. Buscar notificaciones por estado
-Write-Host "`n=== 6. BUSCAR POR ESTADO ===" -ForegroundColor Magenta
-Test-Endpoint -Method "GET" -Url "$baseUrl/api/notificaciones/estado/PENDIENTE" -Description "Buscar por estado PENDIENTE"
-Test-Endpoint -Method "GET" -Url "$baseUrl/api/notificaciones/estado/ENVIADO" -Description "Buscar por estado ENVIADO"
+# 7. Buscar notificaciones por estado
+Write-Host "`n=== 7. BUSCAR POR ESTADO ===" -ForegroundColor Magenta
+Test-Endpoint -Method "GET" -Url "$baseUrl/api/notifications/estado/PENDIENTE" -Description "Buscar por estado PENDIENTE"
+Test-Endpoint -Method "GET" -Url "$baseUrl/api/notifications/estado/ENVIADO" -Description "Buscar por estado ENVIADO"
 
-# 7. Buscar notificaciones por tipo
-Write-Host "`n=== 7. BUSCAR POR TIPO ===" -ForegroundColor Magenta
-Test-Endpoint -Method "GET" -Url "$baseUrl/api/notificaciones/tipo/EMAIL" -Description "Buscar por tipo EMAIL"
-Test-Endpoint -Method "GET" -Url "$baseUrl/api/notificaciones/tipo/SMS" -Description "Buscar por tipo SMS"
+# 8. Buscar notificaciones por tipo
+Write-Host "`n=== 8. BUSCAR POR TIPO ===" -ForegroundColor Magenta
+Test-Endpoint -Method "GET" -Url "$baseUrl/api/notifications/tipo/EMAIL" -Description "Buscar por tipo EMAIL"
+Test-Endpoint -Method "GET" -Url "$baseUrl/api/notifications/tipo/SMS" -Description "Buscar por tipo SMS"
 
-# 8. Probar obtener notificación específica (ID=1)
-Write-Host "`n=== 8. OBTENER NOTIFICACIÓN ESPECÍFICA ===" -ForegroundColor Magenta
-Test-Endpoint -Method "GET" -Url "$baseUrl/api/notificaciones/1" -Description "Obtener notificación ID=1"
+# 9. Estadísticas
+Write-Host "`n=== 9. ESTADÍSTICAS ===" -ForegroundColor Magenta
+Test-Endpoint -Method "GET" -Url "$baseUrl/api/stats" -Description "Obtener estadísticas"
 
-# 9. Probar envío de notificación
-Write-Host "`n=== 9. ENVIAR NOTIFICACIÓN ===" -ForegroundColor Magenta
-Test-Endpoint -Method "POST" -Url "$baseUrl/api/notificaciones/1/enviar" -Description "Enviar notificación ID=1"
+# 10. Crear usuario
+Write-Host "`n=== 10. CREAR USUARIO ===" -ForegroundColor Magenta
+$nuevoUsuario = @{
+    userId = "user123"
+    username = "testuser"
+    email = "testuser@example.com"
+    firstName = "Test"
+    lastName = "User"
+    active = $true
+} | ConvertTo-Json
 
-# 10. Estadísticas
-Write-Host "`n=== 10. ESTADÍSTICAS ===" -ForegroundColor Magenta
-Test-Endpoint -Method "GET" -Url "$baseUrl/api/notificaciones/stats" -Description "Obtener estadísticas"
+Test-Endpoint -Method "POST" -Url "$baseUrl/api/users" -Description "Crear nuevo usuario" -Body $nuevoUsuario
 
 # 11. Probar endpoints con datos inválidos
 Write-Host "`n=== 11. VALIDACIÓN DE DATOS ===" -ForegroundColor Magenta
@@ -100,7 +107,7 @@ $notificacionInvalida = @{
     tipo = "TIPO_INEXISTENTE"
 } | ConvertTo-Json
 
-Test-Endpoint -Method "POST" -Url "$baseUrl/api/notificaciones" -Description "Crear notificación con datos inválidos (esperando error 400)" -Body $notificacionInvalida
+Test-Endpoint -Method "POST" -Url "$baseUrl/api/notifications" -Description "Crear notificación con datos inválidos (esperando error 400)" -Body $notificacionInvalida
 
 Write-Host "`n=== TESTING COMPLETADO ===" -ForegroundColor Green
 Write-Host "Para acceder a Swagger UI: http://localhost:8080/swagger" -ForegroundColor Cyan

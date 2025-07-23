@@ -1,4 +1,4 @@
-package com.notificaciones.resource;
+package com.notificaciones.controller;
 
 import io.quarkus.test.junit.QuarkusTestProfile;
 import java.util.Map;

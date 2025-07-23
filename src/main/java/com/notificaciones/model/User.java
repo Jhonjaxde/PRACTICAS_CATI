@@ -4,7 +4,7 @@ import io.quarkus.mongodb.panache.common.MongoEntity;
 import io.quarkus.mongodb.panache.PanacheMongoEntity;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Email;
-import org.bson.types.ObjectId;
+//import org.bson.types.ObjectId;
 
 @MongoEntity(collection = "users")
 public class User extends PanacheMongoEntity {
